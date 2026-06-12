@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Welcome, {{ current_user.name }} 👋</h3>
+<h5 class="mt-4">Available Events</h5>
+<div class="row">
+{% for event in events %}
+  <div class="col-md-4 mb-3">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">{{ event.title }}</h5>
+        <p class="card-text">📅 {{ event.date }}<br>📍 {{ event.venue }}</p>
+        {% if event.id in registered_ids %}
+          <span class="badge bg-success">Registered ✅</span><br>
+          <a href="/qr/{{ event.id }}" class="btn btn-sm btn-outline-primary mt-2">View QR Code</a>
+        {% else %}
+          <a href="/register/{{ event.id }}" class="btn btn-primary btn-sm mt-2">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

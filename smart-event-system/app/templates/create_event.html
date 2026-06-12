@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <div class="text-center mb-4">
+        <i class="bi bi-plus-circle-fill text-success" style="font-size:2rem;"></i>
+        <h4 class="mt-2 fw-bold">Create New Event</h4>
+      </div>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Event Title</label>
+          <input type="text" name="title" class="form-control" placeholder="e.g. Tech Fest 2026" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Date</label>
+          <input type="date" name="date" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Venue</label>
+          <input type="text" name="venue" class="form-control" placeholder="e.g. Main Auditorium" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Description</label>
+          <textarea name="description" class="form-control" rows="3" placeholder="Brief description of the event"></textarea>
+        </div>
+        <button type="submit" class="btn btn-success w-100 py-2">
+          <i class="bi bi-calendar-plus-fill me-2"></i>Create Event
+        </button>
+        <a href="/admin/dashboard" class="btn btn-secondary w-100 py-2 mt-2">← Back</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

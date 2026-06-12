@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Event System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e, #16213e) !important;
+            padding: 14px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .navbar-brand {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #00d4ff !important;
+            letter-spacing: 1px;
+        }
+        .main-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0061f2, #00d4ff);
+            border: none;
+            border-radius: 8px;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            border: none;
+            border-radius: 8px;
+        }
+        .btn-warning {
+            border-radius: 8px;
+        }
+        .btn-info {
+            border-radius: 8px;
+        }
+        .btn-secondary {
+            border-radius: 8px;
+        }
+        .stat-card {
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .stat-card h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+        .badge {
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+        .table thead {
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 10px 14px;
+            border: 1px solid #dde1e7;
+        }
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <span class="navbar-brand">
+        <i class="bi bi-calendar-event-fill me-2"></i>Smart Event System
+    </span>
+    <div class="ms-auto d-flex align-items-center gap-3">
+        <span class="text-white-50 small">
+            <i class="bi bi-person-circle me-1"></i>
+            {{ current_user.name if current_user.is_authenticated else "" }}
+        </span>
+        <a href="/logout" class="btn btn-outline-light btn-sm px-3">
+            <i class="bi bi-box-arrow-right me-1"></i>Logout
+        </a>
+    </div>
+</nav>
+
+<div class="main-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} d-flex align-items-center gap-2">
+                <i class="bi bi-info-circle-fill"></i> {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

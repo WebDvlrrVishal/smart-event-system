@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Attendance — {{ event.title }}</h3>
+<table class="table table-bordered mt-3">
+  <thead class="table-dark">
+    <tr><th>Name</th><th>Email</th><th>Attended</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+  {% for s in students %}
+    <tr>
+      <td>{{ s.name }}</td>
+      <td>{{ s.email }}</td>
+      <td>
+        {% if s.attended %}
+          <span class="badge bg-success">Yes ✅</span>
+        {% else %}
+          <span class="badge bg-secondary">No</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if not s.attended %}
+          <a href="/admin/mark-attendance/{{ s.reg_id }}" class="btn btn-sm btn-primary">Mark Present</a>
+        {% else %}
+          <a href="/admin/generate-certificate/{{ s.reg_id }}" class="btn btn-sm btn-warning">Generate Certificate</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<a href="/admin/dashboard" class="btn btn-secondary mt-2">← Back</a>
+{% endblock %}
